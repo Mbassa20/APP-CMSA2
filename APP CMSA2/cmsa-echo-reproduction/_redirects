@@ -1,0 +1,6 @@
+# Redirections Netlify pour CMSA Echo
+# Force HTTPS (optionnel - Netlify le fait automatiquement)
+/http://* /https://:splat 301!
+
+# SPA fallback (au cas où)
+/*    /index.html   200

@@ -1,0 +1,73 @@
+# ==========================================
+# Configuration Netlify pour CMSA Echo PWA
+# ==========================================
+
+# Forcer HTTPS
+[[redirects]]
+  from = "http://*"
+  to = "https://:splat"
+  status = 301
+  force = true
+  conditions = {Protocol = "http"}
+
+# Headers de sécurité et PWA pour tous les fichiers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdnjs.cloudflare.com; worker-src 'self'; manifest-src 'self'"
+
+# Headers spécifiques pour le Service Worker (TRÈS IMPORTANT pour PWA)
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Service-Worker-Allowed = "/"
+    X-Content-Type-Options = "nosniff"
+
+# Headers pour le manifest PWA
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=3600"
+
+# Cache long pour les favicons et assets statiques
+[[headers]]
+  for = "/favicon*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/logo-*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache pour l'application principale (revalidation à chaque visite)
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ==========================================
+# Build & Publish
+# ==========================================
+[build]
+  publish = "."
+
+# ==========================================
+# Redirections SPA (au cas où vous utilisiez un router)
+# Toutes les URLs non trouvées → index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

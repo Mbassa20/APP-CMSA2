@@ -1,0 +1,7 @@
+# Redirections Netlify pour CMSA Echo
+
+# Page d'accueil par défaut → index.html
+/   /index.html   200
+
+# NE PAS utiliser /* /index.html 200 car cela casserait les ressources statiques !
+# Le site est une SPA mono-page : index.html gère tout le routage
